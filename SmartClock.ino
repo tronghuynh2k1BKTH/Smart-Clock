@@ -3,6 +3,7 @@
 #include <ESP8266WiFi.h>
 #include <ESP8266WebServer.h>
 #include "Website.h"
+#include "secrets.h" // Adafruit IO credentials, see secrets.example.h
 //#include "WifiLoginCSS.h"
 
 #include <SimpleTimer.h>
@@ -73,8 +74,7 @@ int tempLED;
 int  LEDcl[8][3] = {{255, 255, 255}, {255, 0, 0}, {255, 51, 0}, {255, 255, 0}, {0, 153, 0}, {0, 153, 255}, {51, 0, 153}, {102, 0, 153}};  
 
 // Adafruit
-#define IO_USERNAME  "minhtan"
-#define IO_KEY       "aio_HkZX42t0mtX0GKTuP6RLg59t57QQ"
+// IO_USERNAME and IO_KEY are defined in secrets.h
 
 // #define DHT11
 #define DHTPIN 5 // PIN to connect DHT11
@@ -414,8 +414,8 @@ void setup() {
   // Set up for connect to server Adafruit
     client.setServer("io.adafruit.com", 1883);
     client.setCallback(callback);
-    client.connect("SmartClock", "minhtan", IO_KEY);
-    client.subscribe("minhtan/feeds/+");  
+    client.connect("SmartClock", IO_USERNAME, IO_KEY);
+    client.subscribe(IO_USERNAME "/feeds/+");  
     Serial.println(client.connected());
   
   // Starting NTPc client for get time from NTP server
